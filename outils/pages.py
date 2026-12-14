@@ -9,7 +9,7 @@ DOM = 'https://secu.montirsportif.com/'
 SITE = 'Sécurité'
 ACC = '#7E6200'          # couleur des liens et accents (variante foncée du jaune sécurité)
 MAJ = ('2026-12-14', '14 décembre 2026')
-V = '20261215secu4'       # version des fichiers CSS et JS (à changer à chaque modification)
+V = '20261215secu5'       # version des fichiers CSS et JS (à changer à chaque modification)
 
 MENU = [('index.html', 'Accueil'), ('regles.html', 'Les règles'), ('pas-de-tir.html', 'Au stand'),
         ('incidents.html', 'Incidents'), ('a-propos.html', 'À propos')]
@@ -237,7 +237,7 @@ PAGES.append(dict(
          ul('Les personnes et les armes concernées restent sur place jusqu’à l’arrivée des secours ou des forces de l’ordre.',
             'Le président du club est prévenu sans attendre.',
             'Le club déclare l’accident à son assurance et à sa ligue.',
-            'L’équipe reprend ensuite ce qui s’est passé, pour éviter que cela recommence : voir <a href="james-reason.html#au-club">la méthode de James Reason</a>.') +
+            'L’équipe reprend ensuite ce qui s’est passé, pour éviter que cela recommence : voir <a href="james-reason-erreurs.html#au-club">la méthode de James Reason</a>.') +
          savoir('<p>Un exercice d’alerte de temps en temps au club permet de savoir qui appelle, où est la trousse et par où arrivent les secours.</p>')),
     ]))
 
@@ -440,8 +440,38 @@ PAGES.append(dict(
     titre='James Reason et la sécurité au stand – Sécurité – MonTirSportif',
     desc='Le modèle du fromage suisse de James Reason appliqué au stand de tir : erreurs humaines, défenses du club, conditions latentes et culture juste.',
     lead='James Reason, psychologue britannique, a passé sa carrière à comprendre pourquoi des personnes compétentes font des erreurs, et pourquoi certaines erreurs deviennent des accidents. Son image la plus connue, le fromage suisse, sert dans l’aviation et les hôpitaux. Voici comment elle s’applique au tir sportif, avec des exemples du stand.', maj=('2026-12-15', '15 décembre 2026'),
+    sections=FROMAGE[:1] + [
+        ('suite', 'Pour aller plus loin', 'Trois pages pour approfondir',
+         '<div class="grid3 acces-g">' +
+         acces('james-reason-stand.html', 'stand', 'Le fromage suisse au stand', 'Les tranches du tir sportif, l’histoire d’un presque-accident, les trous qui bougent et que faire.') +
+         acces('james-reason-exercices.html', 'puzzle', 'À vous : trouvez les trous', 'Trois situations du stand à analyser, avec la réponse à ouvrir ensuite.') +
+         acces('james-reason-erreurs.html', 'brain', 'Les erreurs et la culture juste', 'Les quatre types d’erreurs, les conditions cachées, la culture juste et ce que le club peut faire.') +
+         '</div>'),
+    ],
+))
+
+PAGES.append(dict(
+    f='james-reason-stand.html', maj=('2026-12-15', '15 décembre 2026'), h1='Le fromage suisse au stand', court='Au stand', kicker='James Reason · Au stand', partage='reason', parent='james-reason.html',
+    titre='Le fromage suisse au stand de tir – James Reason – Sécurité – MonTirSportif',
+    desc='Le modèle du fromage suisse appliqué au tir sportif : les tranches de sécurité du stand, un presque-accident pas à pas, les trous qui bougent et comment les boucher.',
+    lead='Au stand, chaque barrière de sécurité est une tranche du fromage : le tireur, l’encadrant, le règlement, le matériel, l’organisation. Voici comment un presque-accident traverse ces tranches, et comment les renforcer.',
+    sections=FROMAGE[1:5],
+))
+
+PAGES.append(dict(
+    f='james-reason-exercices.html', maj=('2026-12-15', '15 décembre 2026'), h1='À vous : trouvez les trous', court='Exercices', kicker='James Reason · Pour s’entraîner', partage='reason', parent='james-reason.html',
+    titre='Trouvez les trous : exercices sur le fromage suisse – James Reason – Sécurité – MonTirSportif',
+    desc='Trois situations du stand de tir à analyser avec le modèle du fromage suisse de James Reason : quelles tranches avaient un trou, et ce qui aurait arrêté le danger.',
+    lead='Trois situations vécues au stand. Pour chacune, cherchez les tranches qui avaient un trou, puis ouvrez la réponse.',
+    sections=FROMAGE[5:6],
+))
+
+PAGES.append(dict(
+    f='james-reason-erreurs.html', maj=('2026-12-15', '15 décembre 2026'), h1='Les erreurs et la culture juste', court='Les erreurs', kicker='James Reason · L’erreur humaine', partage='reason', parent='james-reason.html',
+    titre='Les erreurs humaines et la culture juste – James Reason – Sécurité – MonTirSportif',
+    desc='Pourquoi tout le monde se trompe selon James Reason : les quatre types d’erreurs, les conditions latentes, la culture juste et comment l’appliquer au club de tir.',
+    lead='Pour James Reason, l’erreur humaine est normale. Ce qui compte, c’est de comprendre comment on se trompe, ce qui prépare l’erreur, et comment le club peut en tirer des leçons.',
     sections=[
-    ] + FROMAGE + [
         ('idee', 'L’idée de départ', 'Tout le monde se trompe',
          '<p>Pour James Reason, l’erreur humaine est normale. Même les tireurs les plus expérimentés oublient, se trompent ou prennent un raccourci. Chercher un coupable ne suffit donc pas : il faut organiser le stand pour qu’une erreur ne devienne pas un accident.</p>' +
          retenir('<p>La question utile n’est pas « qui s’est trompé ? », mais « pourquoi l’erreur a-t-elle pu passer, et qu’est-ce qui l’aurait arrêtée ? ».</p>')),
@@ -473,7 +503,8 @@ PAGES.append(dict(
          '<li>Revenez sur le registre en réunion de bureau, une à deux fois par an.</li>'
          '</ol>' +
          '<p>Voir aussi : <a href="encadrer.html">encadrer en sécurité</a> et <a href="incidents.html#apres">après l’accident</a>.</p>'),
-    ]))
+    ],
+))
 
 # ---- Accessibilité
 PAGES.append(dict(

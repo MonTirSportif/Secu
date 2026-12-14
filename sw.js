@@ -1,6 +1,6 @@
 /* MonTirSportif – site Sécurité : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-secu-20261215secu4';
+var VERSION = 'mts-secu-20261215secu5';
 var PRECACHE = [
   "./",
   "index.html",
@@ -10,19 +10,22 @@ var PRECACHE = [
   "transport.html",
   "encadrer.html",
   "james-reason.html",
+  "james-reason-stand.html",
+  "james-reason-exercices.html",
+  "james-reason-erreurs.html",
   "accessibilite.html",
   "a-propos.html",
   "offline.html",
-  "css/site.css?v=20261215secu4",
+  "css/site.css?v=20261215secu5",
   "img/logo.webp",
   "img/icones.svg",
   "img/picto-secu.webp",
   "img/favicon-secu.png",
   "img/favicon-secu.svg",
-  "js/nav.js?v=20261215secu4",
-  "js/search.js?v=20261215secu4",
-  "js/share.js?v=20261215secu4",
-  "js/listen.js?v=20261215secu4",
+  "js/nav.js?v=20261215secu5",
+  "js/search.js?v=20261215secu5",
+  "js/share.js?v=20261215secu5",
+  "js/listen.js?v=20261215secu5",
   "js/search-index.js",
   "manifest.webmanifest"
 ];
