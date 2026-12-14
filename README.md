@@ -1,0 +1,43 @@
+# MonTirSportif – Sécurité
+
+Site **secu.montirsportif.com** : les règles de sécurité du tir sportif, communes à toutes les disciplines
+(au stand, en cas d’incident ou d’accident, sur la route et à la maison, pour l’encadrant).
+
+Site statique publié par GitHub Pages, en français uniquement. Il suit les chartes communes
+(guide.montirsportif.com/chartes.html) et part du même socle que le site Pistolet (via le site QCM).
+
+## Couleur du site
+
+| Identité | Texte et liens | Mode sombre |
+|---|---|---|
+| `#F2B705` jaune sécurité | `#7E6200` | `#F2B705` |
+
+Ces couleurs sont déclarées dans `pistol/css/mts-commun.css` (`data-mts-site="secu"`), comme pour les autres sites.
+
+## Modifier ou ajouter une page
+
+Les pages de contenu sont fabriquées par un script : on ne les modifie pas à la main.
+
+1. Modifier le texte dans `outils/pages.py` (liste `PAGES`). Pour une nouvelle page, ajouter une entrée
+   et, si besoin, son image de partage dans `outils/images.py` (dictionnaire `PARTAGE`).
+2. Changer `MAJ` (date de mise à jour) et `V` (version des fichiers CSS et JS) en haut de `outils/pages.py`.
+3. Lancer, depuis la racine du dépôt :
+   ```
+   python3 outils/pages.py
+   ```
+   Le script réécrit les pages, `sitemap.xml`, `js/search-index.js` et la liste `PRECACHE` de `sw.js`.
+4. Nouvelle page : l’ajouter au fil d’Ariane (`js/nav.js`, liste `T`) et, si elle doit y figurer, au menu
+   (`MENU` dans `outils/pages.py`, 5 entrées au plus).
+
+`a-propos.html`, `404.html` et `offline.html` sont écrites à la main.
+
+## Images
+
+`python3 outils/images.py .` redessine le picto, le favicon, les icônes de l’application et les images de partage
+(nécessite `cairocffi`, `fonttools`, `brotli` et `Pillow`). Le dessin du drapeau de sécurité est dans `outils/drapeau.svg`.
+
+## Règles de rédaction propres au site
+
+- Chaque page qui parle de manipulation d’arme comporte un encadré **Attention**.
+- Encadrés autorisés : À retenir, Attention, Bon à savoir.
+- Aucune source citée ; pour la réglementation, renvoyer aux textes officiels, au club ou à la ligue.

@@ -1,0 +1,17 @@
+<svg viewBox="0 0 640 260" role="img" aria-labelledby="dr-t" class="dr" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title id="dr-t">Pistolet vu de côté, culasse ouverte, avec un drapeau de sécurité orange qui sort de la fenêtre d’éjection.</title>
+<!-- arme -->
+<path class="dr-a" d="M70 92h360l12 10v26H150l-14 10v16" stroke-width="5"/>
+<path class="dr-a dr-f" d="M70 92h360l12 10v26H70z" stroke-width="5"/>
+<path class="dr-a" d="M150 128c-6 40-10 70-24 112h68c6-36 10-70 18-112" stroke-width="5"/>
+<path class="dr-a" d="M212 128c4 18 8 30 22 34 10 3 20-6 22-34" stroke-width="5"/>
+<path class="dr-a" d="M234 134v18" stroke-width="5"/>
+<!-- fenêtre d'éjection ouverte -->
+<rect x="300" y="92" width="70" height="20" rx="3" class="dr-o" stroke-width="4"/>
+<!-- drapeau -->
+<path class="dr-d" d="M330 104 C 340 60, 360 40, 400 40 L 520 40 L 500 70 L 520 100 L 392 100 C 372 100, 360 104, 352 112 Z" stroke-width="4"/>
+<text x="410" y="78" class="dr-tx" font-family="Luciole, system-ui, sans-serif" font-size="24" font-weight="700">VIDE</text>
+<!-- flèche vers les cibles -->
+<path class="dr-g" d="M470 190h120m-18-14 18 14-18 14" stroke-width="5"/>
+<text x="470" y="230" class="dr-gt" font-family="Luciole, system-ui, sans-serif" font-size="20">vers les cibles</text>
+</svg>
