@@ -9,7 +9,7 @@ DOM = 'https://secu.montirsportif.com/'
 SITE = 'Sécurité'
 ACC = '#7E6200'          # couleur des liens et accents (variante foncée du jaune sécurité)
 MAJ = ('2026-12-14', '14 décembre 2026')
-V = '20261214secu3'       # version des fichiers CSS et JS (à changer à chaque modification)
+V = '20261215secu4'       # version des fichiers CSS et JS (à changer à chaque modification)
 
 MENU = [('index.html', 'Accueil'), ('regles.html', 'Les règles'), ('pas-de-tir.html', 'Au stand'),
         ('incidents.html', 'Incidents'), ('a-propos.html', 'À propos')]
@@ -316,25 +316,135 @@ PAGES.append(dict(
                    ext('https://club.montirsportif.com/juridique.html', 'l’affichage obligatoire dans les stands') + '.</p>')),
     ]))
 
+# ---- Schémas du fromage suisse (page James Reason)
+def fromage(uid, titre, desc, labels, aligne=True, arret=None, legende_fin='Accident', danger='Danger'):
+    """Tranches de fromage numérotées (la légende est écrite en HTML sous le schéma, lisible sur téléphone).
+    aligne : un trou commun sur la ligne du danger. arret : indice de la tranche qui arrête le danger."""
+    n = len(labels); dx = 92; x0 = 112; top = 46; h = 200; w = 52; yl = top + 0.62 * h + 11
+    W = x0 + (n - 1) * dx + w + 175; H = top + h + 80
+    autres = [[(0.22, 13), (0.88, 11)], [(0.16, 12), (0.40, 11)], [(0.32, 11), (0.86, 13)], [(0.18, 13), (0.90, 10)], [(0.30, 12), (0.84, 12)]]
+    o = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-labelledby="{uid}-t {uid}-d" class="fs" stroke-linejoin="round">',
+         f'<title id="{uid}-t">{titre}</title><desc id="{uid}-d">{desc}</desc>',
+         f'<defs><marker id="{uid}-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" class="fs-af"/></marker></defs>']
+    for i in range(n):
+        x = x0 + i * dx; c = x + w / 2
+        cls = 'fs-s fs-ok' if arret == i else 'fs-s'
+        o.append(f'<g><path d="M{x} {top+20} L{x+w} {top} L{x+w} {top+h} L{x} {top+h+20} Z" class="{cls}"/>')
+        for fy, r in autres[i % 5]:
+            o.append(f'<ellipse cx="{c:.0f}" cy="{top+fy*h+10:.0f}" rx="{r*0.6:.0f}" ry="{r}" class="fs-h"/>')
+        if aligne and (arret is None or i < arret):
+            o.append(f'<ellipse cx="{c:.0f}" cy="{yl:.0f}" rx="11" ry="18" class="fs-h"/>')
+        o.append(f'<circle cx="{c:.0f}" cy="{top+h+52}" r="22" class="fs-n"/><text x="{c:.0f}" y="{top+h+62}" text-anchor="middle" class="fs-nt">{i+1}</text></g>')
+    o.append(f'<text x="4" y="{yl-16:.0f}" class="fs-l">{danger}</text>')
+    if arret is None:
+        fin = x0 + (n - 1) * dx + w + 40
+        o.append(f'<path d="M4 {yl:.0f} H{fin}" class="fs-a" marker-end="url(#{uid}-m)"/>')
+        o.append(f'<text x="{fin+6}" y="{yl+9:.0f}" class="fs-l fs-acc">{legende_fin}</text>')
+    else:
+        x = x0 + arret * dx
+        o.append(f'<path d="M4 {yl:.0f} H{x+4}" class="fs-a" marker-end="url(#{uid}-m)"/>')
+        o.append(f'<text x="{x+w+12}" y="{yl+9:.0f}" class="fs-l fs-ok-t">Arrêté</text>')
+    o.append('</svg>')
+    leg = ''.join(f'<li><span><b>{a}</b> {b}</span></li>' for a, b in labels)
+    return o and '\n'.join(o) + f'<ol class="fs-leg">{leg}</ol>'
+
+
+def tranche(ico, titre, arrete, trous):
+    return (f'<div class="card tr-c"><h3><svg class="h3i" aria-hidden="true"><use href="img/icones.svg#i-{ico}"/></svg>{titre}</h3>'
+            f'<p class="tr-ok"><b>Ce qu’elle arrête :</b> {arrete}</p><p class="tr-ko"><b>Ses trous possibles :</b> {trous}</p></div>')
+
+
+def etape(etat, titre, txt):
+    lab = {'trou': 'Trou', 'ok': 'Tient bon', 'danger': 'Danger'}[etat]
+    return f'<li class="sc-{etat}"><span class="sc-b">{lab}</span><div><b>{titre}</b><p>{txt}</p></div></li>'
+
+
+def exo(question, reponse):
+    return f'<details class="card exo"><summary>{question}</summary><div>{reponse}</div></details>'
+
+
+TRANCHES4 = [('Le règlement', 'du club'), ('La formation', 'du tireur'), ('L’encadrant', 'au pas de tir'), ('Le matériel', 'et les installations du stand')]
+
+FROMAGE = [
+    ('fromage-image', 'Le modèle en une image', 'Le modèle du fromage suisse',
+     '<p>Imaginez plusieurs tranches d’emmental posées l’une derrière l’autre. Chaque tranche est une <b>barrière de sécurité</b>. Le danger, c’est la flèche : il essaie de passer à travers.</p>'
+     '<figure class="schema fs-fig">' + fromage('fs1', 'Le modèle du fromage suisse appliqué au stand de tir',
+        'Quatre tranches : le règlement du club, la formation du tireur, l’encadrant, le matériel et le stand. Une flèche, le danger, traverse les quatre tranches là où leurs trous sont alignés et atteint l’accident.', TRANCHES4) +
+     '<figcaption>Chaque tranche a des trous. L’accident n’arrive que lorsque les trous de toutes les tranches s’alignent au même moment.</figcaption></figure>' +
+     '<div class="grid3 fs-3">' +
+     carte('shield', 'Une tranche = une barrière', '<p>Une règle, une personne, un geste ou un équipement qui arrête le danger.</p>') +
+     carte('search', 'Un trou = une faiblesse', '<p>Un oubli, une fatigue, une consigne mal comprise, un matériel absent.</p>') +
+     carte('alert', 'L’accident = un alignement', '<p>Toutes les faiblesses se trouvent au même endroit, au même moment.</p>') +
+     '</div>' +
+     retenir('<p>Aucune barrière n’est parfaite. C’est parce qu’il y en a plusieurs, les unes derrière les autres, que le tir sportif reste un sport très sûr.</p>')),
+
+    ('tranches', 'Au stand', 'Les tranches du tir sportif',
+     '<p>Au stand, la sécurité repose sur six grandes tranches. Pour chacune, voici ce qu’elle arrête et les trous qui peuvent s’y former.</p>'
+     '<div class="grid3 tr-g">' +
+     tranche('clipboard', 'Le règlement du club', 'les situations confuses : qui tire, quand, où, avec qui.', 'un règlement jamais lu, un affichage abîmé, une règle que plus personne n’applique.') +
+     tranche('book', 'La formation du tireur', 'les gestes dangereux, grâce aux règles d’or devenues des réflexes.', 'un nouveau licencié pas encore formé, un tireur qui revient après une longue pause.') +
+     tranche('coach', 'L’encadrant', 'les erreurs des tireurs, grâce à la surveillance et aux commandements.', 'un encadrant distrait par un appel, seul pour trop de tireurs, ou qui tire lui-même.') +
+     tranche('flag', 'Le matériel de sécurité', 'les doutes sur l’état de l’arme : drapeau, mallette, protections.', 'un drapeau oublié dans la mallette, des lunettes laissées à la maison.') +
+     tranche('building', 'Les installations', 'les projectiles perdus : butte, pare-balles, ligne de tir.', 'une butte usée, un pare-balles abîmé, une ligne de tir mal marquée.') +
+     tranche('eye', 'Le tireur lui-même', 'ses propres erreurs, quand il reste attentif et se vérifie.', 'la fatigue, la précipitation, le stress de la compétition, l’alcool.') +
+     '</div>'),
+
+    ('scenario', 'Un exemple pas à pas', 'Histoire d’un presque-accident',
+     '<p>Un samedi matin, le stand est plein. Suivons ce qui se passe, tranche par tranche.</p>'
+     '<ol class="scen">' +
+     etape('trou', 'Le règlement', 'Le règlement prévoit un encadrant pour huit tireurs. Ce jour-là, ils sont quinze : la séance a été maintenue quand même.') +
+     etape('trou', 'L’encadrant', 'Occupé à aider un tireur dont l’arme s’est enrayée, il ne regarde plus le reste de la ligne.') +
+     etape('trou', 'La formation', 'Un nouveau licencié, arrivé la semaine dernière, n’a pas encore bien compris le commandement « Chargez ».') +
+     etape('trou', 'Le matériel', 'Il a sorti son arme sans drapeau de sécurité. Il charge avant le commandement, puis se retourne pour poser une question.') +
+     etape('ok', 'Le tireur voisin', 'Il voit le canon tourner et crie « Stop ! ». Le débutant se fige. Le coup ne part pas.') +
+     '</ol>'
+     '<figure class="schema fs-fig">' + fromage('fs2', 'Le presque-accident du samedi matin',
+        'Cinq tranches : règlement, encadrant, formation, matériel, tireur voisin. Les quatre premières ont un trou aligné ; la cinquième, le tireur voisin, arrête le danger.',
+        [('Le règlement :', '15 tireurs pour un encadrant'), ('L’encadrant :', 'occupé ailleurs'), ('La formation :', 'débutant pas encore à l’aise'), ('Le matériel :', 'pas de drapeau'), ('Le voisin :', 'il crie « Stop » et arrête le danger')], arret=4) +
+     '<figcaption>Quatre trous alignés. La dernière tranche, le voisin attentif, a tenu bon.</figcaption></figure>' +
+     '<p>Personne n’est blessé. Mais il s’en est fallu d’une seule tranche. Si l’on se contente de reprocher son geste au débutant, les trois autres trous restent ouverts pour la prochaine fois.</p>' +
+     retenir('<p>Chaque trou, pris seul, paraissait sans gravité. C’est leur alignement qui a créé le danger. Après un presque-accident, on cherche tous les trous, pas seulement le dernier.</p>')),
+
+    ('trous-bougent', 'Le piège', 'Les trous bougent',
+     '<p>Les trous ne sont pas fixes. Ils s’ouvrent et se ferment selon le moment. Certains moments en ouvrent beaucoup à la fois.</p>'
+     '<table class="tab resp"><caption>Les moments où les trous s’ouvrent</caption><thead><tr><th scope="col">Moment</th><th scope="col">Ce qui s’affaiblit</th><th scope="col">La parade</th></tr></thead><tbody>'
+     '<tr><th scope="row">Fin de séance</th><td data-l="Ce qui s’affaiblit">Fatigue, envie de ranger vite.</td><td data-l="La parade">Mise en sécurité complète, sans raccourci, même pour la dernière série.</td></tr>'
+     '<tr><th scope="row">Stand bondé</th><td data-l="Ce qui s’affaiblit">L’encadrant ne voit plus tout.</td><td data-l="La parade">Limiter le nombre de tireurs, ou ajouter un second encadrant.</td></tr>'
+     '<tr><th scope="row">Arrivée d’un débutant</th><td data-l="Ce qui s’affaiblit">La formation est encore fragile.</td><td data-l="La parade">Un encadrant à côté de lui, une arme et une munition à la fois.</td></tr>'
+     '<tr><th scope="row">Compétition</th><td data-l="Ce qui s’affaiblit">Stress, chronomètre, concentration sur le score.</td><td data-l="La parade">Commandements clairs, vérification des armes par les arbitres.</td></tr>'
+     '<tr><th scope="row">Incident de tir</th><td data-l="Ce qui s’affaiblit">Tout le monde regarde l’arme enrayée.</td><td data-l="La parade">Arrêt de la ligne si besoin, un seul encadrant intervient.</td></tr>'
+     '<tr><th scope="row">Habitude</th><td data-l="Ce qui s’affaiblit">« On a toujours fait comme ça, il n’est jamais rien arrivé. »</td><td data-l="La parade">Revoir les règles de temps en temps, accueillir les remarques.</td></tr>'
+     '</tbody></table>'),
+
+    ('deux-leviers', 'Que faire ?', 'Boucher les trous, ajouter des tranches',
+     '<p>Pour éviter l’alignement, on a deux leviers. Les meilleurs clubs utilisent les deux.</p>'
+     '<div class="grid2">' +
+     carte('check', 'Boucher les trous', '<ul class="check"><li>Former chaque nouveau licencié avant son premier tir.</li><li>Rappeler les commandements au début de chaque séance.</li><li>Remplacer un drapeau perdu, réparer une butte usée.</li><li>Garder l’encadrant disponible : il ne tire pas.</li></ul>') +
+     carte('shieldcheck', 'Ajouter des tranches', '<ul class="check"><li>Un contrôle croisé : le voisin vérifie le drapeau avant d’aller aux cibles.</li><li>Un panneau « Pas de tir actif » bien visible.</li><li>Une liste de vérification pour ouvrir et fermer le stand.</li><li>Un second encadrant les jours d’affluence.</li></ul>') +
+     '</div>' +
+     attention('<p>Une tranche de plus ne remplace jamais les autres. Le drapeau de sécurité n’autorise pas à se passer de vérifier la chambre, et la présence de l’encadrant ne dispense personne des quatre règles d’or.</p>')),
+
+    ('a-vous', 'Pour s’entraîner', 'À vous : trouvez les trous',
+     '<p>Lisez chaque situation et cherchez quelles tranches ont un trou. Ouvrez la réponse ensuite.</p>' +
+     exo('Situation 1 : en fin de journée, un tireur range son arme dans la mallette sans la vérifier : « Elle est vide, j’ai tiré toutes mes cartouches. »',
+         '<ul class="check"><li><b>Le tireur :</b> fatigue et excès de confiance.</li><li><b>La formation :</b> la règle « on vérifie avant de manipuler » n’est pas devenue un réflexe.</li><li><b>Le matériel :</b> pas de drapeau en place pour prouver que la chambre est vide.</li><li><b>Ce qui aurait arrêté le danger :</b> la mise en sécurité complète au commandement « Déchargez », contrôlée par l’encadrant.</li></ul>') +
+     exo('Situation 2 : pendant que l’encadrant répond au téléphone, deux tireurs vont aux cibles. Un troisième, casque sur les oreilles, n’a rien entendu et continue de manipuler son arme.',
+         '<ul class="check"><li><b>L’encadrant :</b> distrait, il ne dirige plus le pas de tir.</li><li><b>Le règlement :</b> personne d’autre n’est désigné pour le remplacer.</li><li><b>Les tireurs :</b> ils sont allés aux cibles sans commandement « Le pas de tir est inactif ».</li><li><b>Ce qui aurait arrêté le danger :</b> arrêter la ligne avant de répondre, ou confier la direction du pas de tir à quelqu’un d’autre.</li></ul>') +
+     exo('Situation 3 : à l’école de tir, un jeune pose sa carabine à air sur la table, canon vers ses camarades, pour refaire son lacet.',
+         '<ul class="check"><li><b>La formation :</b> la règle « jamais dirigée vers quelqu’un » n’est pas encore acquise.</li><li><b>L’encadrant :</b> trop de jeunes à surveiller en même temps ?</li><li><b>L’organisation :</b> pas de support pour poser l’arme dans le bon sens au poste.</li><li><b>Ce qui aurait arrêté le danger :</b> un rappel des règles d’or à chaque séance, et un encadrant proche des plus jeunes.</li></ul>')),
+]
+
 # ---- James Reason
 PAGES.append(dict(
     f='james-reason.html', h1='James Reason et la sécurité', court='James Reason', kicker='Comprendre les accidents', partage='reason', parent='index.html',
     titre='James Reason et la sécurité au stand – Sécurité – MonTirSportif',
     desc='Le modèle du fromage suisse de James Reason appliqué au stand de tir : erreurs humaines, défenses du club, conditions latentes et culture juste.',
-    lead='James Reason, psychologue britannique, a passé sa carrière à comprendre pourquoi des personnes compétentes font des erreurs, et pourquoi certaines erreurs deviennent des accidents. Ses idées servent dans l’aviation, les hôpitaux et l’industrie. Elles s’appliquent très bien au stand de tir.',
+    lead='James Reason, psychologue britannique, a passé sa carrière à comprendre pourquoi des personnes compétentes font des erreurs, et pourquoi certaines erreurs deviennent des accidents. Son image la plus connue, le fromage suisse, sert dans l’aviation et les hôpitaux. Voici comment elle s’applique au tir sportif, avec des exemples du stand.', maj=('2026-12-15', '15 décembre 2026'),
     sections=[
+    ] + FROMAGE + [
         ('idee', 'L’idée de départ', 'Tout le monde se trompe',
          '<p>Pour James Reason, l’erreur humaine est normale. Même les tireurs les plus expérimentés oublient, se trompent ou prennent un raccourci. Chercher un coupable ne suffit donc pas : il faut organiser le stand pour qu’une erreur ne devienne pas un accident.</p>' +
          retenir('<p>La question utile n’est pas « qui s’est trompé ? », mais « pourquoi l’erreur a-t-elle pu passer, et qu’est-ce qui l’aurait arrêtée ? ».</p>')),
-        ('fromage-suisse', 'Le modèle', 'Le modèle du fromage suisse',
-         '<figure class="schema" style="max-width:760px">' + open(os.path.join(os.path.dirname(__file__), 'fromage.svg'), encoding='utf-8').read() +
-         '<figcaption>Chaque tranche arrête la plupart des dangers. L’accident n’arrive que si les trous de toutes les tranches s’alignent.</figcaption></figure>' +
-         '<p>La sécurité repose sur plusieurs barrières placées les unes derrière les autres, comme des tranches de fromage. Aucune n’est parfaite : chacune a des trous, qui bougent d’un jour à l’autre. Un trou seul ne fait pas d’accident. L’accident arrive quand les trous de toutes les tranches se trouvent alignés au même moment.</p>'
-         '<p>Au stand, les tranches sont par exemple :</p>' +
-         ul('<b>Le règlement intérieur</b> et l’organisation des séances.',
-            '<b>La formation du tireur</b> : les règles d’or devenues des réflexes.',
-            '<b>L’encadrant</b>, qui surveille et donne les commandements.',
-            '<b>Le matériel</b> : drapeau de sécurité, mallette, butte et pare-balles.')),
         ('erreurs', 'Quatre façons de se tromper', 'Les types d’erreurs',
          '<div class="err-types">' +
          carte('eye', 'Le raté', '<p>On sait quoi faire, mais le geste dérape par inattention. <i>Exemple : on pose l’arme en pensant à autre chose, canon tourné vers le voisin.</i></p>') +
@@ -362,7 +472,6 @@ PAGES.append(dict(
          '<li>Ajoutez des vérifications croisées sur les gestes clés : drapeau en place, chambre vide, armes posées avant d’aller aux cibles.</li>'
          '<li>Revenez sur le registre en réunion de bureau, une à deux fois par an.</li>'
          '</ol>' +
-         attention('<p>Une tranche de plus ne remplace jamais les autres. Le drapeau de sécurité n’autorise pas à se passer de vérifier la chambre, et la présence de l’encadrant ne dispense personne des quatre règles d’or.</p>') +
          '<p>Voir aussi : <a href="encadrer.html">encadrer en sécurité</a> et <a href="incidents.html#apres">après l’accident</a>.</p>'),
     ]))
 
@@ -484,7 +593,8 @@ def sommaire(p):
 
 
 def page(p):
-    maj = f'<p class="maj"><time datetime="{MAJ[0]}">Mis à jour le {MAJ[1]}</time></p>'
+    m = p.get('maj', MAJ)
+    maj = f'<p class="maj"><time datetime="{m[0]}">Mis à jour le {m[1]}</time></p>'
     out = head(p) + f'<main class="view on" id="{p["id"]}" style="--acc:{ACC}">\n'
     if p.get('accueil'):
         out += (f'<div class="hero"><div><img src="img/picto-secu.webp" alt="" width="110" height="110" class="hero-picto"><div class="kicker">{p["kicker"]}</div>\n'
@@ -497,7 +607,8 @@ def page(p):
                 f'<div class="kicker">{p["kicker"]}</div><h1>{p["h1"]}</h1>\n{maj}\n<p class="lead">{p["lead"]}</p>\n{sommaire(p)}</div>\n')
     for n, (i, k, t, body) in enumerate(p['sections']):
         cls = ' class="first"' if n == 0 else ''
-        out += f'<section id="{i}"{cls}><div class="kicker">{k}</div><h2>{t}</h2>\n{body}</section>\n'
+        haut = '<p class="haut-page"><a href="#top">↑ Haut de page</a></p>' if len(p['sections']) > 6 and n < len(p['sections']) - 1 else ''
+        out += f'<section id="{i}"{cls}><div class="kicker">{k}</div><h2>{t}</h2>\n{body}{haut}</section>\n'
     out += ('<p class="haut-page"><a href="#top">↑ Haut de page</a></p>\n'
             f'<p class="print-src">MonTirSportif – {DOM}{"" if p["f"] == "index.html" else p["f"]}</p></main>\n')
     return out + FOOT
