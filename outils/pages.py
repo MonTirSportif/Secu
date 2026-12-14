@@ -9,7 +9,7 @@ DOM = 'https://secu.montirsportif.com/'
 SITE = 'Sécurité'
 ACC = '#7E6200'          # couleur des liens et accents (variante foncée du jaune sécurité)
 MAJ = ('2026-12-14', '14 décembre 2026')
-V = '20261214secu2'       # version des fichiers CSS et JS (à changer à chaque modification)
+V = '20261214secu3'       # version des fichiers CSS et JS (à changer à chaque modification)
 
 MENU = [('index.html', 'Accueil'), ('regles.html', 'Les règles'), ('pas-de-tir.html', 'Au stand'),
         ('incidents.html', 'Incidents'), ('a-propos.html', 'À propos')]
@@ -80,7 +80,8 @@ PAGES.append(dict(
          '</div>'),
         ('aller-plus-loin', 'Par discipline', 'Pour aller plus loin',
          '<p>Chaque site MonTirSportif détaille la sécurité propre à sa discipline.</p>' +
-         ul(ext('https://pistol.montirsportif.com/infos-pratiques.html', 'Le pistolet : sécurité et vocabulaire'),
+         ul('<a href="james-reason.html">James Reason et la sécurité : comprendre pourquoi les accidents arrivent</a>',
+            ext('https://pistol.montirsportif.com/infos-pratiques.html', 'Le pistolet : sécurité et vocabulaire'),
             ext('https://rifle.montirsportif.com/securite.html', 'La carabine : sécurité'),
             ext('https://iau.montirsportif.com/securite.html', 'L’arbalète : sécurité'),
             ext('https://tar.montirsportif.com/securite-pas-de-tir.html', 'Le TAR : sécurité et gestion du pas de tir'),
@@ -236,7 +237,7 @@ PAGES.append(dict(
          ul('Les personnes et les armes concernées restent sur place jusqu’à l’arrivée des secours ou des forces de l’ordre.',
             'Le président du club est prévenu sans attendre.',
             'Le club déclare l’accident à son assurance et à sa ligue.',
-            'L’équipe reprend ensuite ce qui s’est passé, pour éviter que cela recommence.') +
+            'L’équipe reprend ensuite ce qui s’est passé, pour éviter que cela recommence : voir <a href="james-reason.html#au-club">la méthode de James Reason</a>.') +
          savoir('<p>Un exercice d’alerte de temps en temps au club permet de savoir qui appelle, où est la trousse et par où arrivent les secours.</p>')),
     ]))
 
@@ -310,9 +311,59 @@ PAGES.append(dict(
          ul('Faites mettre toutes les armes en sécurité et vérifiez-les.',
             'N’autorisez le ramassage des étuis et l’accès aux cibles qu’une fois toutes les armes rangées ou posées en sécurité.',
             'Vérifiez qu’aucune munition ni arme n’est oubliée au poste.',
-            'Notez tout incident dans le registre du club.') +
+            'Notez tout incident dans le registre du club. Pour en tirer des leçons, voir <a href="james-reason.html">James Reason et la sécurité</a>.') +
          attention('<p>L’affichage obligatoire du stand, le règlement intérieur et la trousse de secours doivent être en place avant la séance. Voir ' +
                    ext('https://club.montirsportif.com/juridique.html', 'l’affichage obligatoire dans les stands') + '.</p>')),
+    ]))
+
+# ---- James Reason
+PAGES.append(dict(
+    f='james-reason.html', h1='James Reason et la sécurité', court='James Reason', kicker='Comprendre les accidents', partage='reason', parent='index.html',
+    titre='James Reason et la sécurité au stand – Sécurité – MonTirSportif',
+    desc='Le modèle du fromage suisse de James Reason appliqué au stand de tir : erreurs humaines, défenses du club, conditions latentes et culture juste.',
+    lead='James Reason, psychologue britannique, a passé sa carrière à comprendre pourquoi des personnes compétentes font des erreurs, et pourquoi certaines erreurs deviennent des accidents. Ses idées servent dans l’aviation, les hôpitaux et l’industrie. Elles s’appliquent très bien au stand de tir.',
+    sections=[
+        ('idee', 'L’idée de départ', 'Tout le monde se trompe',
+         '<p>Pour James Reason, l’erreur humaine est normale. Même les tireurs les plus expérimentés oublient, se trompent ou prennent un raccourci. Chercher un coupable ne suffit donc pas : il faut organiser le stand pour qu’une erreur ne devienne pas un accident.</p>' +
+         retenir('<p>La question utile n’est pas « qui s’est trompé ? », mais « pourquoi l’erreur a-t-elle pu passer, et qu’est-ce qui l’aurait arrêtée ? ».</p>')),
+        ('fromage-suisse', 'Le modèle', 'Le modèle du fromage suisse',
+         '<figure class="schema" style="max-width:760px">' + open(os.path.join(os.path.dirname(__file__), 'fromage.svg'), encoding='utf-8').read() +
+         '<figcaption>Chaque tranche arrête la plupart des dangers. L’accident n’arrive que si les trous de toutes les tranches s’alignent.</figcaption></figure>' +
+         '<p>La sécurité repose sur plusieurs barrières placées les unes derrière les autres, comme des tranches de fromage. Aucune n’est parfaite : chacune a des trous, qui bougent d’un jour à l’autre. Un trou seul ne fait pas d’accident. L’accident arrive quand les trous de toutes les tranches se trouvent alignés au même moment.</p>'
+         '<p>Au stand, les tranches sont par exemple :</p>' +
+         ul('<b>Le règlement intérieur</b> et l’organisation des séances.',
+            '<b>La formation du tireur</b> : les règles d’or devenues des réflexes.',
+            '<b>L’encadrant</b>, qui surveille et donne les commandements.',
+            '<b>Le matériel</b> : drapeau de sécurité, mallette, butte et pare-balles.')),
+        ('erreurs', 'Quatre façons de se tromper', 'Les types d’erreurs',
+         '<div class="err-types">' +
+         carte('eye', 'Le raté', '<p>On sait quoi faire, mais le geste dérape par inattention. <i>Exemple : on pose l’arme en pensant à autre chose, canon tourné vers le voisin.</i></p>') +
+         carte('brain', 'L’oubli', '<p>Une étape sort de la mémoire. <i>Exemple : on oublie de remettre le drapeau après avoir déchargé.</i></p>') +
+         carte('puzzle', 'La faute', '<p>L’action est bien faite, mais la décision était mauvaise. <i>Exemple : on croit l’arme vide parce que le chargeur est retiré, sans vérifier la chambre.</i></p>') +
+         carte('ban', 'La violation', '<p>On s’écarte d’une règle volontairement, souvent pour gagner du temps. <i>Exemple : aller aux cibles « juste une seconde » sans attendre le commandement.</i></p>') +
+         '</div>' +
+         '<p>Chaque type appelle une réponse différente : des gestes routiniers et des vérifications pour les ratés et les oublis, de la formation pour les fautes, des règles comprises et un encadrement ferme pour les violations.</p>'),
+        ('latentes', 'Avant l’accident', 'Erreurs visibles et conditions cachées',
+         '<p>James Reason distingue deux sortes de trous.</p>' +
+         ul('<b>Les défaillances actives</b> : l’erreur du moment, commise au poste de tir. On la voit tout de suite.',
+            '<b>Les conditions latentes</b> : des faiblesses installées depuis longtemps, souvent loin du pas de tir. Un encadrant seul pour trop de tireurs, une consigne affichée illisible, un stand où l’on ne s’entend pas, une séance qui doit finir à l’heure.') +
+         '<p>Les conditions latentes préparent le terrain : elles rendent l’erreur plus probable, ou empêchent de l’arrêter. Ce sont elles qu’on peut corriger à froid, avant qu’il se passe quelque chose.</p>'),
+        ('culture-juste', 'L’état d’esprit', 'La culture juste',
+         '<p>Pour boucher les trous, il faut d’abord les connaître. Cela suppose que chacun ose signaler ses erreurs et les presque-accidents, sans peur d’être humilié.</p>' +
+         ul('Une erreur honnête se discute pour comprendre, sans sanction.',
+            'Une prise de risque délibérée ou répétée, elle, n’est pas acceptée.',
+            'Celui qui signale un problème est remercié, pas montré du doigt.') +
+         savoir('<p>Un presque-accident, c’est un accident qui n’a pas eu lieu par chance : un coup parti au mauvais moment dans la butte, une arme posée chargée. C’est la meilleure occasion d’apprendre, gratuitement.</p>')),
+        ('au-club', 'En pratique', 'Appliquer ces idées au club',
+         '<ol class="etapes">'
+         '<li>Tenez un registre des incidents et des presque-accidents, simple et accessible à tous.</li>'
+         '<li>Après chaque événement, demandez quelles tranches ont laissé passer l’erreur, plutôt que qui est fautif.</li>'
+         '<li>Corrigez d’abord les conditions latentes : nombre de tireurs par encadrant, affichage, organisation des séances.</li>'
+         '<li>Ajoutez des vérifications croisées sur les gestes clés : drapeau en place, chambre vide, armes posées avant d’aller aux cibles.</li>'
+         '<li>Revenez sur le registre en réunion de bureau, une à deux fois par an.</li>'
+         '</ol>' +
+         attention('<p>Une tranche de plus ne remplace jamais les autres. Le drapeau de sécurité n’autorise pas à se passer de vérifier la chambre, et la présence de l’encadrant ne dispense personne des quatre règles d’or.</p>') +
+         '<p>Voir aussi : <a href="encadrer.html">encadrer en sécurité</a> et <a href="incidents.html#apres">après l’accident</a>.</p>'),
     ]))
 
 # ---- Accessibilité

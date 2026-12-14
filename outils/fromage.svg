@@ -1,0 +1,27 @@
+<svg viewBox="0 0 700 340" role="img" aria-labelledby="fs-t fs-d" class="fs" stroke-linejoin="round">
+<title id="fs-t">Le modèle du fromage suisse appliqué au stand de tir</title>
+<desc id="fs-d">Quatre tranches de fromage, une derrière l’autre : le règlement du club, la formation du tireur, l’encadrant et le matériel. Chacune a des trous. Une flèche, le danger, traverse les quatre tranches là où leurs trous sont alignés et atteint l’accident.</desc>
+<defs><marker id="fs-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="fs-af"/></marker></defs>
+<g><path d="M100 52 L166 30 L166 240 L100 262 Z" class="fs-s"/>
+<ellipse cx="133" cy="104" rx="8" ry="14" class="fs-h"/>
+<ellipse cx="133" cy="171" rx="11" ry="18" class="fs-h"/>
+<ellipse cx="133" cy="217" rx="6" ry="10" class="fs-h"/>
+<text x="133" y="296" text-anchor="middle" class="fs-l">Règlement</text><text x="133" y="320" text-anchor="middle" class="fs-ls">du club</text></g>
+<g><path d="M225 52 L291 30 L291 240 L225 262 Z" class="fs-s"/>
+<ellipse cx="258" cy="83" rx="7" ry="12" class="fs-h"/>
+<ellipse cx="258" cy="171" rx="10" ry="16" class="fs-h"/>
+<ellipse cx="258" cy="129" rx="7" ry="11" class="fs-h"/>
+<text x="258" y="296" text-anchor="middle" class="fs-l">Formation</text><text x="258" y="320" text-anchor="middle" class="fs-ls">du tireur</text></g>
+<g><path d="M350 52 L416 30 L416 240 L350 262 Z" class="fs-s"/>
+<ellipse cx="383" cy="114" rx="6" ry="10" class="fs-h"/>
+<ellipse cx="383" cy="171" rx="10" ry="17" class="fs-h"/>
+<ellipse cx="383" cy="213" rx="8" ry="13" class="fs-h"/>
+<text x="383" y="296" text-anchor="middle" class="fs-l">Encadrant</text><text x="383" y="320" text-anchor="middle" class="fs-ls">au pas de tir</text></g>
+<g><path d="M475 52 L541 30 L541 240 L475 262 Z" class="fs-s"/>
+<ellipse cx="508" cy="79" rx="7" ry="12" class="fs-h"/>
+<ellipse cx="508" cy="171" rx="10" ry="16" class="fs-h"/>
+<ellipse cx="508" cy="222" rx="5" ry="9" class="fs-h"/>
+<text x="508" y="296" text-anchor="middle" class="fs-l">Matériel</text><text x="508" y="320" text-anchor="middle" class="fs-ls">et le stand</text></g>
+<text x="6" y="157" class="fs-ls">Le danger</text>
+<path d="M6 171 H585" class="fs-a" marker-end="url(#fs-m)"/>
+<text x="593" y="178" class="fs-l fs-acc">L’accident</text></svg>

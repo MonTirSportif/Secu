@@ -25,6 +25,7 @@
     'incidents.html': ['Incidents et accidents', 'index.html'],
     'transport.html': ['Transport et rangement', 'index.html'],
     'encadrer.html': ['Encadrer', 'index.html'],
+    'james-reason.html': ['James Reason', 'index.html'],
     'a-propos.html': ['À propos', 'index.html'],
     'accessibilite.html': ['Accessibilité', 'a-propos.html']
   };

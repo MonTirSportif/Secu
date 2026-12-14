@@ -110,6 +110,7 @@ PARTAGE = {
     'incidents': ['Incidents', 'et accidents'],
     'transport': ['Transporter', 'et ranger ses armes'],
     'encadrer': ['Encadrer', 'en sécurité'],
+    'reason': ['James Reason', 'et la sécurité'],
 }
 for k, lignes in PARTAGE.items():
     partage(OUT + '/img/partage/' + k + '.jpg', 'SÉCURITÉ · MONTIRSPORTIF', lignes)

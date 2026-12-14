@@ -553,3 +553,15 @@ figure.schema figcaption{font-size:.9rem;color:var(--mut,#5a6676);margin-top:.4r
 }
 ul.num b{white-space:nowrap;flex:none}
 section h3{margin-top:1.4rem}
+/* schéma du fromage suisse (page James Reason) */
+.fs{width:100%;height:auto;font-family:Luciole,system-ui,sans-serif}
+.fs .fs-s{fill:#F2B705;stroke:#1B2430;stroke-width:3}
+.fs .fs-h{fill:#E9ECF0;stroke:#1B2430;stroke-width:2}
+.fs .fs-l{fill:#1B2430;font-size:19px;font-weight:700}
+.fs .fs-ls{fill:#5A6676;font-size:18px}
+.fs .fs-a{stroke:#C4302B;stroke-width:5;fill:none;stroke-dasharray:14 8}
+.fs .fs-af{fill:#C4302B}
+.fs .fs-acc{fill:#C4302B}
+.err-types{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;max-width:900px}
+@media (max-width:700px){.err-types{grid-template-columns:1fr}}
+@media (prefers-color-scheme:dark){.fs .fs-h{fill:#121519;stroke:#E6EAF0}.fs .fs-s{stroke:#E6EAF0}.fs .fs-l{fill:#E6EAF0}.fs .fs-ls{fill:#A9B2BE}.fs .fs-a,.fs .fs-acc{stroke:#E5736B}.fs .fs-acc,.fs .fs-af{fill:#E5736B}}
