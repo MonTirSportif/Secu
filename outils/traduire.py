@@ -17,7 +17,7 @@ LOCALE = {'fr': 'fr_FR', 'en': 'en_GB', 'de': 'de_DE', 'es': 'es_ES', 'it': 'it_
 INLANG = {'fr': 'fr-FR', 'en': 'en-GB', 'de': 'de-DE', 'es': 'es-ES', 'it': 'it-IT', 'pt': 'pt-PT'}
 MULTI = ('pistol', 'prep', 'rifle', 'sq', 'iau', 'guide')   # sites qui ont les 6 langues
 PAGES = ['index.html', 'regles.html', 'pas-de-tir.html', 'incidents.html', 'transport.html', 'encadrer.html',
-         'james-reason.html', 'james-reason-stand.html', 'james-reason-exercices.html', 'james-reason-erreurs.html', 'a-propos.html', 'accessibilite.html', '404.html', 'offline.html']
+         'james-reason.html', 'james-reason-stand.html', 'james-reason-exercices.html', 'james-reason-erreurs.html', 'enfants.html', 'affiches.html', 'check-lists.html', 'fiche-presque-accident.html', 'a-propos.html', 'accessibilite.html', '404.html', 'offline.html']
 INLINE = set('a b strong i em small sup sub abbr code br time kbd mark u s q cite span wbr'.split())
 SVGTXT = set('text tspan title desc textpath'.split())
 ATTRS = ('alt', 'title', 'aria-label', 'placeholder')

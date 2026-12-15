@@ -9,7 +9,7 @@ DOM = 'https://secu.montirsportif.com/'
 SITE = 'Sécurité'
 ACC = '#7E6200'          # couleur des liens et accents (variante foncée du jaune sécurité)
 MAJ = ('2026-12-14', '14 décembre 2026')
-V = '20261215lang2'       # version des fichiers CSS et JS (à changer à chaque modification)
+V = '20261215ajouts'       # version des fichiers CSS et JS (à changer à chaque modification)
 
 MENU = [('index.html', 'Accueil'), ('regles.html', 'Les règles'), ('pas-de-tir.html', 'Au stand'),
         ('incidents.html', 'Incidents'), ('a-propos.html', 'À propos')]
@@ -532,6 +532,13 @@ PAGES.append(dict(
     ]))
 
 
+# ---- Ajouts du 15 décembre 2026 (dessins, « Que faites-vous ? », affiches, listes, fiche, enfants) : outils/ajouts.py
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ajouts
+ajouts.completer(PAGES, dict(attention=attention, retenir=retenir, savoir=savoir, ul=ul, ext=ext, carte=carte, acces=acces, exo=exo))
+
+
 # ---------------------------------------------------------------- gabarit
 def head(p):
     url = DOM + ('' if p['f'] == 'index.html' else p['f'])
@@ -640,6 +647,9 @@ def page(p):
         cls = ' class="first"' if n == 0 else ''
         haut = '<p class="haut-page"><a href="#top">↑ Haut de page</a></p>' if len(p['sections']) > 6 and n < len(p['sections']) - 1 else ''
         out += f'<section id="{i}"{cls}><div class="kicker">{k}</div><h2>{t}</h2>\n{body}{haut}</section>\n'
+    if p['f'] not in ('index.html', 'accessibilite.html'):
+        out += ('<aside class="qcm-band"><svg class="h3i" aria-hidden="true"><use href="img/icones.svg#i-check"/></svg>'
+                '<p><b>Testez-vous.</b> ' + ext('https://qcm.montirsportif.com/qcm-fftir.html', 'Le QCM de sécurité de la FFTir') + ', avec votre score.</p></aside>\n')
     out += ('<p class="haut-page"><a href="#top">↑ Haut de page</a></p>\n'
             f'<p class="print-src">MonTirSportif – {DOM}{"" if p["f"] == "index.html" else p["f"]}</p></main>\n')
     return out + FOOT

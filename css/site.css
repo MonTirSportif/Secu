@@ -606,3 +606,77 @@ ol.fs-leg li::before{content:counter(l);flex:none;width:1.6rem;height:1.6rem;bor
 @media (prefers-color-scheme:dark){.fs .fs-n{fill:#F2B705}.fs .fs-nt{fill:#121519}ol.fs-leg li::before{background:#F2B705;color:#121519}}
 @media (max-width:700px){table.tab.resp caption{display:block;width:auto}}
 ol.fs-leg li span{display:block;text-align:left}
+
+/* ---- Dessins au trait (outils/visuels.py) ---- */
+.sv{width:100%;height:auto;display:block}
+.sv .sv-k{stroke:#1B2430}.sv .sv-f{fill:#C9D1DB}.sv .sv-kf{fill:#1B2430}.sv .sv-y{fill:#F2B705}.sv .sv-o{fill:#FF7A00}
+.sv .sv-g{stroke:#1E7B34}.sv .sv-gf{fill:#1E7B34}.sv .sv-r{stroke:#B3261E}.sv .sv-rf{fill:#B3261E}.sv .sv-m{stroke:#5A6676}.sv .sv-mf{fill:#5A6676}
+.sv .sv-w{fill:#fff}.sv .sv-b{fill:#EEF1F5}.sv .sv-dz{fill:#FBE7E5}.sv .sv-y-s{stroke:#F2B705}
+.sv text{stroke:none}.sv .sv-t{fill:#1B2430}.sv text.sv-m{fill:#5A6676}.sv .sv-wt{fill:#fff}.sv .sv-rt{fill:#B3261E}
+@media (prefers-color-scheme:dark){.sv .sv-k{stroke:#E6EAF0}.sv .sv-kf{fill:#E6EAF0}.sv .sv-f{fill:#3A4350}.sv .sv-w{fill:#20252D}.sv .sv-b{fill:#2A313B}.sv .sv-dz{fill:#3B2222}.sv .sv-t{fill:#E6EAF0}.sv text.sv-m{fill:#A9B2BE}.sv .sv-m{stroke:#A9B2BE}.sv .sv-rt{fill:#F2A49E}}
+ul.or-img{list-style:none;padding:0;margin:1rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.8rem}
+ul.or-img li{background:var(--card,#fff);border:1px solid var(--line,#d5dbe3);border-radius:12px;padding:.8rem 1rem}
+ul.or-img b{display:flex;gap:.5rem;align-items:center}
+.or-n{display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:#F2B705;color:#121519;font-size:.9rem;flex:none}
+ul.or-img span:not(.or-n){display:block;color:var(--mut,#5a6676);font-size:.95rem;margin-top:.2rem}
+ol.reflexe{list-style:none;padding:0;margin:1rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem;counter-reset:r}
+ol.reflexe li{counter-increment:r;background:var(--card,#fff);border:1px solid var(--line,#d5dbe3);border-radius:12px;padding:.6rem;text-align:center}
+ol.reflexe svg{max-width:160px;margin:0 auto .3rem}
+ol.reflexe b::before{content:counter(r) ". "}
+ul.or-img svg{max-width:180px}
+.schema .sv{max-width:520px;margin:0 auto}
+.sch-cmd .sv{max-width:460px}
+p.vu{margin:1.2rem 0 .2rem;font-weight:700}
+/* bandeau QCM en bas des pages */
+.qcm-band{display:flex;gap:.8rem;align-items:center;margin:2rem 0 0;padding:.9rem 1.1rem;border-radius:12px;background:var(--card,#fff);border:1px solid var(--line,#d5dbe3);border-left:6px solid #F2B705}
+.qcm-band .h3i{width:28px;height:28px;flex:none;stroke:#7E6200}
+.qcm-band p{margin:0}
+/* listes à cocher */
+ul.cl{list-style:none;padding:0;margin:.6rem 0;display:grid;gap:.4rem;max-width:720px}
+ul.cl li{display:flex;align-items:center;gap:.7rem;background:var(--card,#fff);border:1px solid var(--line,#d5dbe3);border-radius:10px;padding:.35rem .8rem;min-height:48px}
+ul.cl input{width:26px;height:26px;flex:none;accent-color:#7E6200}
+ul.cl label{flex:1;padding:.45rem 0;cursor:pointer}
+ul.cl input:checked+label{text-decoration:line-through;color:var(--mut,#5a6676)}
+.btn2{background:transparent!important;color:var(--acc)!important;border:2px solid var(--acc)!important}
+/* fiche de presque-accident */
+form.fiche{max-width:720px;display:grid;gap:.2rem}
+form.fiche label,form.fiche legend{display:block;font-weight:700;margin-bottom:.25rem}
+form.fiche input[type=text],form.fiche input[type=date],form.fiche textarea{width:100%;box-sizing:border-box;font:inherit;padding:.6rem .7rem;border:1px solid var(--line,#c0c7d1);border-radius:8px;background:var(--card,#fff);color:inherit;min-height:44px}
+form.fiche fieldset{border:1px solid var(--line,#d5dbe3);border-radius:10px;padding:.6rem .9rem;margin:.4rem 0}
+.fi-c{display:flex;align-items:center;gap:.6rem;margin:.2rem 0}
+.fi-c input{width:24px;height:24px;accent-color:#7E6200}
+.fi-c label{font-weight:400!important;margin:0!important}
+.fi-btns{display:flex;flex-wrap:wrap;gap:.6rem}
+/* affiches */
+.affiche{background:#fff;color:#1B2430;border:3px solid #1B2430;border-radius:14px;padding:0 1.4rem 1rem;max-width:720px;margin:1rem 0 .6rem;overflow:hidden}
+.aff-band{margin:0 -1.4rem 1rem;background:#F2B705;color:#121519;font-weight:700;padding:.6rem 1.4rem}
+.affiche .aff-t{font-size:1.8rem;margin:.4rem 0 1rem}
+ol.aff-or{counter-reset:a;list-style:none;padding:0;margin:0;display:grid;gap:.7rem}
+ol.aff-or li{counter-increment:a;position:relative;padding:.4rem 0 .4rem 3.2rem;font-size:1.35rem;font-weight:700;line-height:1.3}
+ol.aff-or li::before{content:counter(a);position:absolute;left:0;top:.2rem;width:2.4rem;height:2.4rem;border-radius:50%;background:#F2B705;color:#121519;display:grid;place-items:center}
+ol.aff-pas{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.5rem}
+ol.aff-pas li{font-size:1.2rem;border-left:6px solid #B3261E;padding:.3rem .8rem}
+ol.aff-pas b{display:block;font-size:1.4rem}
+.aff-fort{font-size:1.3rem;font-weight:700;text-align:center;margin:1rem 0 0}
+.aff-champ{font-size:1.1rem;display:flex;gap:.5rem;align-items:flex-end;margin:.8rem 0}
+.aff-champ span{flex:1;border-bottom:2px solid #1B2430;min-height:1.6rem}
+.aff-pied{text-align:right;color:#5A6676;margin:1.2rem 0 0;font-size:.9rem}
+.affiche .sv .sv-k{stroke:#1B2430}.affiche .sv .sv-t{fill:#1B2430}.affiche .sv .sv-w{fill:#fff}.affiche .sv .sv-kf{fill:#1B2430}.affiche .sv text.sv-m{fill:#5A6676}.affiche .sv .sv-f{fill:#C9D1DB}
+@media print{
+  .no-print,.qcm-band{display:none!important}
+  #affiches section{break-before:page}#affiches section.first{break-before:auto}
+  .affiche{border-width:4px;max-width:none;min-height:21cm;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #affiches section>.kicker,#affiches section>h2{display:none}
+  .affiche .aff-t{font-size:2.4rem}
+  ol.aff-or li{font-size:1.7rem}
+  ol.aff-pas li{font-size:1.5rem}ol.aff-pas b{font-size:1.8rem}
+  .affiche .num b{font-size:2rem}.affiche .num span{font-size:1.2rem}
+  .aff-champ{font-size:1.4rem;margin:1.6rem 0}
+  body.print-one>*:not(main){display:none!important}
+  body.print-one main{padding:0!important;margin:0!important}
+  body.print-one main::before,body.print-one main::after{display:none!important}
+  body.print-one main>*{display:none!important}
+  body.print-one main>section.aff-on{display:block!important;break-before:auto}
+  body.print-one main>section.aff-on>.kicker,body.print-one main>section.aff-on>h2{display:none}
+  form.fiche textarea,form.fiche input{border:1px solid #888}
+}
