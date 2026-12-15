@@ -1,3 +1,4 @@
+window.__t=window.__t||function(s){var d=window.MTS_I18N;return d&&d[s]!=null?d[s]:s;};
 /* MonTirSportif – bouton « Écouter cette page » (synthèse vocale du navigateur, rien n'est envoyé) */
 (function () {
   if (!('speechSynthesis' in window) || !window.SpeechSynthesisUtterance) return;
@@ -56,9 +57,9 @@
   }
   function setUI() {
     btn.setAttribute('aria-pressed', state === 'idle' ? 'false' : 'true');
-    btn.innerHTML = I.play + (state === 'idle' ? 'Écouter' : 'Écoute en cours');
+    btn.innerHTML = I.play + (state === 'idle' ? __t('Écouter') : __t('Écoute en cours'));
     ctl.hidden = state === 'idle';
-    pauseBtn.innerHTML = state === 'pause' ? I.play + 'Reprendre' : I.pause + 'Pause';
+    pauseBtn.innerHTML = state === 'pause' ? I.play + __t('Reprendre') : I.pause + __t('Pause');
   }
   function start(fromEl) {
     synth.cancel(); voice = pickVoice(); blocks = collect(); pos = 0;
@@ -74,13 +75,13 @@
   function build() {
     var wrap = document.createElement('span'); wrap.className = 'lis-wrap';
     btn = document.createElement('button'); btn.type = 'button'; btn.className = 'lis-btn';
-    btn.title = 'Écouter cette page (lecture par la voix de votre appareil ; rien n’est envoyé)';
+    btn.title = __t('Écouter cette page (lecture par la voix de votre appareil ; rien n’est envoyé)');
     btn.addEventListener('click', function () { if (state === 'idle') start(); else togglePause(); });
     ctl = document.createElement('span'); ctl.className = 'lis-ctl';
     pauseBtn = document.createElement('button'); pauseBtn.type = 'button'; pauseBtn.className = 'lis-btn'; pauseBtn.addEventListener('click', togglePause);
-    var stopBtn = document.createElement('button'); stopBtn.type = 'button'; stopBtn.className = 'lis-btn'; stopBtn.innerHTML = I.stop + 'Arrêter'; stopBtn.addEventListener('click', stop);
-    sel = document.createElement('select'); sel.setAttribute('aria-label', 'Vitesse de lecture');
-    [['0.8', 'Lent'], ['1', 'Normal'], ['1.25', 'Rapide'], ['1.5', 'Très rapide']].forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; if (o[0] === '1') op.selected = true; sel.appendChild(op); });
+    var stopBtn = document.createElement('button'); stopBtn.type = 'button'; stopBtn.className = 'lis-btn'; stopBtn.innerHTML = I.stop + __t('Arrêter'); stopBtn.addEventListener('click', stop);
+    sel = document.createElement('select'); sel.setAttribute('aria-label', __t('Vitesse de lecture'));
+    [['0.8', __t('Lent')], ['1', __t('Normal')], ['1.25', __t('Rapide')], ['1.5', __t('Très rapide')]].forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; if (o[0] === '1') op.selected = true; sel.appendChild(op); });
     try { var sv = localStorage.getItem('mts-lis-rate'); if (sv) { sel.value = sv; rate = parseFloat(sv) || 1; } } catch (e) {}
     sel.addEventListener('change', function () { rate = parseFloat(sel.value) || 1; try { localStorage.setItem('mts-lis-rate', sel.value); } catch (e) {} if (state === 'play') { synth.cancel(); speakNext(); } });
     ctl.appendChild(pauseBtn); ctl.appendChild(stopBtn); ctl.appendChild(sel);
@@ -101,7 +102,7 @@
     }
     // double-clic sur un titre de section : lire à partir de là
     document.querySelectorAll('main section h2').forEach(function (h) {
-      h.title = h.title || 'Double-cliquez pour écouter à partir d’ici';
+      h.title = h.title || __t('Double-cliquez pour écouter à partir d’ici');
       h.addEventListener('dblclick', function () { start(h); });
     });
     if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = function () { voice = pickVoice(); };

@@ -9,7 +9,7 @@ DOM = 'https://secu.montirsportif.com/'
 SITE = 'Sécurité'
 ACC = '#7E6200'          # couleur des liens et accents (variante foncée du jaune sécurité)
 MAJ = ('2026-12-14', '14 décembre 2026')
-V = '20261215secu5'       # version des fichiers CSS et JS (à changer à chaque modification)
+V = '20261215lang2'       # version des fichiers CSS et JS (à changer à chaque modification)
 
 MENU = [('index.html', 'Accueil'), ('regles.html', 'Les règles'), ('pas-de-tir.html', 'Au stand'),
         ('incidents.html', 'Incidents'), ('a-propos.html', 'À propos')]
@@ -685,3 +685,7 @@ sw = re.sub(r"var VERSION = '[^']*';", f"var VERSION = 'mts-secu-{V}';", sw)
 sw = re.sub(r'var PRECACHE = \[[\s\S]*?\];', 'var PRECACHE = [\n' + ',\n'.join(f'  "{u}"' for u in pre) + '\n];', sw)
 open('sw.js', 'w', encoding='utf-8').write(sw)
 print('index', len(idx), 'entrées ; sitemap', len(urls), 'pages')
+
+# ---------------------------------------------------------------- versions traduites (en, de, es, it, pt)
+import subprocess, sys
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'traduire.py')], check=True)

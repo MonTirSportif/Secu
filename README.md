@@ -3,7 +3,7 @@
 Site **secu.montirsportif.com** : les règles de sécurité du tir sportif, communes à toutes les disciplines
 (au stand, en cas d’incident ou d’accident, sur la route et à la maison, pour l’encadrant).
 
-Site statique publié par GitHub Pages, en français uniquement. Il suit les chartes communes
+Site statique publié par GitHub Pages, en six langues : français (racine) et `en/`, `de/`, `es/`, `it/`, `pt/`. Il suit les chartes communes
 (guide.montirsportif.com/chartes.html) et part du même socle que le site Pistolet (via le site QCM).
 
 ## Couleur du site
@@ -41,3 +41,20 @@ Les pages de contenu sont fabriquées par un script : on ne les modifie pas à l
 - Chaque page qui parle de manipulation d’arme comporte un encadré **Attention**.
 - Encadrés autorisés : À retenir, Attention, Bon à savoir.
 - Aucune source citée ; pour la réglementation, renvoyer aux textes officiels, au club ou à la ligue.
+
+## Les langues
+
+Les pages françaises sont la source. `outils/traduire.py` (lancé automatiquement à la fin de `outils/pages.py`)
+fabrique les dossiers `en/`, `de/`, `es/`, `it/` et `pt/` à partir des pages françaises : chaque texte (paragraphe,
+titre, attribut `alt`, `title`…) est cherché dans `outils/i18n/<langue>.json`. Il écrit aussi
+`js/search-index-<langue>.js`, le `sitemap.xml` avec les liens `hreflang` et complète `PRECACHE` dans `sw.js`.
+
+Après une modification du texte français :
+
+1. `python3 outils/pages.py` : le script indique, pour chaque langue, le nombre de textes non traduits
+   (ils restent en français). `python3 outils/traduire.py --detail` les affiche.
+2. `python3 outils/traduire.py --extraire` met à jour `outils/i18n/segments.json` (la liste des textes à traduire) ;
+   ajouter les traductions manquantes dans les cinq fichiers `outils/i18n/<langue>.json`, puis relancer `python3 outils/pages.py`.
+
+Les textes ajoutés par les scripts (menus, recherche, partage, écoute) passent par `__t('…')` et sont traduits
+dans `js/i18n-<langue>.js`, chargé seulement par les pages traduites.
