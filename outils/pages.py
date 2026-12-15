@@ -9,7 +9,7 @@ DOM = 'https://secu.montirsportif.com/'
 SITE = 'Sécurité'
 ACC = '#7E6200'          # couleur des liens et accents (variante foncée du jaune sécurité)
 MAJ = ('2026-12-14', '14 décembre 2026')
-V = '20261215ajouts'       # version des fichiers CSS et JS (à changer à chaque modification)
+V = '20261215logo'       # version des fichiers CSS et JS (à changer à chaque modification)
 
 MENU = [('index.html', 'Accueil'), ('regles.html', 'Les règles'), ('pas-de-tir.html', 'Au stand'),
         ('incidents.html', 'Incidents'), ('a-propos.html', 'À propos')]

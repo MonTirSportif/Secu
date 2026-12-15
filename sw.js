@@ -1,6 +1,6 @@
 /* MonTirSportif – site Sécurité : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-secu-20261215ajouts';
+var VERSION = 'mts-secu-20261215logo';
 var PRECACHE = [
   "./",
   "index.html",
@@ -20,16 +20,16 @@ var PRECACHE = [
   "fiche-presque-accident.html",
   "a-propos.html",
   "offline.html",
-  "css/site.css?v=20261215ajouts",
+  "css/site.css?v=20261215logo",
   "img/logo.webp",
   "img/icones.svg",
   "img/picto-secu.webp",
   "img/favicon-secu.png",
   "img/favicon-secu.svg",
-  "js/nav.js?v=20261215ajouts",
-  "js/search.js?v=20261215ajouts",
-  "js/share.js?v=20261215ajouts",
-  "js/listen.js?v=20261215ajouts",
+  "js/nav.js?v=20261215logo",
+  "js/search.js?v=20261215logo",
+  "js/share.js?v=20261215logo",
+  "js/listen.js?v=20261215logo",
   "js/search-index.js",
   "manifest.webmanifest",
   "en/",
@@ -50,7 +50,7 @@ var PRECACHE = [
   "en/a-propos.html",
   "en/accessibilite.html",
   "en/offline.html",
-  "js/i18n-en.js?v=20261215ajouts",
+  "js/i18n-en.js?v=20261215logo",
   "js/search-index-en.js",
   "de/",
   "de/index.html",
@@ -70,7 +70,7 @@ var PRECACHE = [
   "de/a-propos.html",
   "de/accessibilite.html",
   "de/offline.html",
-  "js/i18n-de.js?v=20261215ajouts",
+  "js/i18n-de.js?v=20261215logo",
   "js/search-index-de.js",
   "es/",
   "es/index.html",
@@ -90,7 +90,7 @@ var PRECACHE = [
   "es/a-propos.html",
   "es/accessibilite.html",
   "es/offline.html",
-  "js/i18n-es.js?v=20261215ajouts",
+  "js/i18n-es.js?v=20261215logo",
   "js/search-index-es.js",
   "it/",
   "it/index.html",
@@ -110,7 +110,7 @@ var PRECACHE = [
   "it/a-propos.html",
   "it/accessibilite.html",
   "it/offline.html",
-  "js/i18n-it.js?v=20261215ajouts",
+  "js/i18n-it.js?v=20261215logo",
   "js/search-index-it.js",
   "pt/",
   "pt/index.html",
@@ -130,7 +130,7 @@ var PRECACHE = [
   "pt/a-propos.html",
   "pt/accessibilite.html",
   "pt/offline.html",
-  "js/i18n-pt.js?v=20261215ajouts",
+  "js/i18n-pt.js?v=20261215logo",
   "js/search-index-pt.js"
 ];
 

@@ -117,7 +117,7 @@ def completer(PAGES, H):
         ]))
 
     def affiche(aid, titre, corps):
-        return (f'<div class="affiche" id="{aid}"><p class="aff-band"><span>MonTirSportif · Sécurité</span></p><h3 class="aff-t">{titre}</h3>{corps}'
+        return (f'<div class="affiche" id="{aid}"><p class="aff-band"><img class="aff-logo" src="img/logo.webp" alt="MonTirSportif" width="700" height="449"><span>MonTirSportif · Sécurité</span></p><h3 class="aff-t">{titre}</h3>{corps}'
                 f'<p class="aff-pied">secu.montirsportif.com</p></div>'
                 f'<p class="no-print"><button type="button" class="dop-btn aff-print" data-aff="{aid}">Imprimer cette affiche</button></p>')
 
