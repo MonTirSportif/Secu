@@ -8,8 +8,8 @@ import json, re, html, os
 DOM = 'https://secu.montirsportif.com/'
 SITE = 'Sécurité'
 ACC = '#7E6200'          # couleur des liens et accents (variante foncée du jaune sécurité)
-MAJ = ('2026-12-14', '14 décembre 2026')
-V = '20261215logo'       # version des fichiers CSS et JS (à changer à chaque modification)
+MAJ = ('2026-12-15', '15 décembre 2026')
+V = '20261215plan'       # version des fichiers CSS et JS (à changer à chaque modification)
 
 MENU = [('index.html', 'Accueil'), ('regles.html', 'Les règles'), ('pas-de-tir.html', 'Au stand'),
         ('incidents.html', 'Incidents'), ('a-propos.html', 'À propos')]
@@ -539,6 +539,50 @@ import ajouts
 ajouts.completer(PAGES, dict(attention=attention, retenir=retenir, savoir=savoir, ul=ul, ext=ext, carte=carte, acces=acces, exo=exo))
 
 
+# ---- Plan du site : toutes les pages, par rubrique (charte : « Sommaires de site »)
+RUBRIQUES = [
+    ('rub-regles', 'Les règles', ['regles.html', 'enfants.html', 'affiches.html']),
+    ('rub-stand', 'Au stand', ['pas-de-tir.html', 'check-lists.html']),
+    ('rub-incidents', 'Incidents et accidents', ['incidents.html', 'fiche-presque-accident.html']),
+    ('rub-transport', 'Transport et rangement', ['transport.html']),
+    ('rub-encadrer', 'Encadrer', ['encadrer.html']),
+    ('rub-reason', 'James Reason', ['james-reason.html', 'james-reason-stand.html', 'james-reason-exercices.html', 'james-reason-erreurs.html']),
+    ('rub-site', 'Le site', ['index.html', 'a-propos.html', 'accessibilite.html']),
+]
+
+
+def _sections_de(f):
+    q = next((x for x in PAGES if x['f'] == f), None)
+    if q:
+        return q['h1'], [(i, t) for i, k, t, b in q['sections']]
+    src = open(f, encoding='utf-8').read()   # page écrite à la main (À propos)
+    h1 = re.sub(r'<[^>]+>', '', re.search(r'<h1[^>]*>(.*?)</h1>', src, re.S).group(1)).strip()
+    return h1, [(i, re.sub(r'<[^>]+>', '', t).strip()) for i, t in re.findall(r'<section[^>]*id="([^"]+)"[^>]*>.*?<h2[^>]*>(.*?)</h2>', src, re.S)]
+
+
+def _plan_carte(f):
+    h1, secs = _sections_de(f)
+    li = ''.join(f'<li><a href="{f}#{i}">{t}</a></li>' for i, t in secs)
+    return f'<div class="card plan-c"><h3><a href="{f}">{h1}</a></h3>' + (f'<ul>{li}</ul>' if li else '') + '</div>'
+
+
+_PLAN_CSS = ('<style>.plan-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}'
+             '.plan-c h3{margin:0 0 .5rem;font-size:1.05rem}.plan-c h3 a{text-decoration:none}.plan-c ul{margin:0;padding-left:1.1rem}'
+             '.plan-c li{margin:.2rem 0;font-size:.93rem}</style>')
+PAGES.append(dict(
+    f='plan-du-site.html', h1='Plan du site', court='Plan du site', kicker='Toutes les pages', partage='index', parent='index.html',
+    titre='Plan du site – Sécurité – MonTirSportif',
+    desc='Toutes les pages du site Sécurité, rangées par rubrique, avec leurs parties : règles, stand, incidents, transport, encadrement, James Reason.',
+    lead='Toutes les pages du site, rangées par rubrique dans l’ordre du menu. Chaque page est suivie de ses parties : un clic vous y mène directement.',
+    sections=[(i, ('1 page' if len(fs) == 1 else f'{len(fs)} pages'), t,
+               (_PLAN_CSS if n == 0 else '') + '<div class="plan-g">' + ''.join(_plan_carte(f) for f in fs) + '</div>')
+              for n, (i, t, fs) in enumerate(RUBRIQUES)],
+))
+_vus = {f for _, _, fs in RUBRIQUES for f in fs}
+_oublis = [x['f'] for x in PAGES if x['f'] not in _vus | {'plan-du-site.html'}]
+assert not _oublis, f'Pages absentes du plan du site : {_oublis} (les ajouter à RUBRIQUES)'
+
+
 # ---------------------------------------------------------------- gabarit
 def head(p):
     url = DOM + ('' if p['f'] == 'index.html' else p['f'])
@@ -608,7 +652,7 @@ def menu(p):
 
 
 FOOT = f'''<footer> <img class="footlogo" src="img/logo.webp" alt="MonTirSportif" width="700" height="449"> <p><b>MonTirSportif</b> — La passion du tir et du partage. Nous écrire : <a href="mailto:contact@MonTirSportif.fr">contact@MonTirSportif.fr</a></p>
-<p class="foot-links"><a href="index.html">Accueil</a> · <a href="a-propos.html">À propos</a> · <a href="accessibilite.html">Accessibilité</a> · <a href="https://pistol.montirsportif.com/bensport.html">bensport</a></p>
+<p class="foot-links"><a href="index.html">Accueil</a> · <a href="plan-du-site.html">Plan du site</a> · <a href="a-propos.html">À propos</a> · <a href="accessibilite.html">Accessibilité</a> · <a href="https://pistol.montirsportif.com/bensport.html">bensport</a></p>
 <div id="mts-footer-commun"><p class="foot-links"><a href="https://pistol.montirsportif.com/mentions-legales.html">Mentions légales</a> · <a href="https://pistol.montirsportif.com/confidentialite.html">Confidentialité et cookies</a></p></div>
 <script src="https://pistol.montirsportif.com/js/footer-commun.js" defer></script>
 </footer>
@@ -699,3 +743,6 @@ print('index', len(idx), 'entrées ; sitemap', len(urls), 'pages')
 # ---------------------------------------------------------------- versions traduites (en, de, es, it, pt)
 import subprocess, sys
 subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'traduire.py')], check=True)
+
+# ---------------------------------------------------------------- fromage suisse en 3D (page James Reason, 6 langues)
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fromage3d.py')], check=True)

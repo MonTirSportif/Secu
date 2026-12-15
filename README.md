@@ -31,6 +31,14 @@ Les pages de contenu sont fabriquées par un script : on ne les modifie pas à l
 
 `a-propos.html`, `404.html` et `offline.html` sont écrites à la main.
 
+La page **Plan du site** (`plan-du-site.html`, le sommaire du site exigé par la charte) est fabriquée par `outils/pages.py`
+à partir de la liste `RUBRIQUES` : une nouvelle page doit y être ajoutée, sinon le script s’arrête et la signale.
+
+Le **fromage suisse en 3D** de la page James Reason est ajouté dans les 6 langues par `outils/fromage3d.py`,
+lancé à la fin de `outils/pages.py` (textes traduits dans ce fichier). Code source : `outils/fromage3d/fromage.js` ;
+`js/fromage-3d.min.js` se reconstruit avec `cd outils/fromage3d && npm install three esbuild && node build.mjs`
+(Three.js, licence MIT : `js/LICENSE-three.txt`).
+
 ## Images
 
 `python3 outils/images.py .` redessine le picto, le favicon, les icônes de l’application et les images de partage

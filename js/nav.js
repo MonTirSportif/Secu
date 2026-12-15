@@ -34,6 +34,7 @@ window.__t=window.__t||function(s){var d=window.MTS_I18N;return d&&d[s]!=null?d[
     'james-reason-exercices.html': ['Exercices', 'james-reason.html'],
     'james-reason-erreurs.html': ['Les erreurs', 'james-reason.html'],
     'a-propos.html': [__t('À propos'), 'index.html'],
+    'plan-du-site.html': [__t('Plan du site'), 'index.html'],
     'accessibilite.html': [__t('Accessibilité'), 'a-propos.html']
   };
   for (var tk in T) T[tk][0] = __t(T[tk][0]);
