@@ -631,6 +631,12 @@ p.vu{margin:1.2rem 0 .2rem;font-weight:700}
 .qcm-band{display:flex;gap:.8rem;align-items:center;margin:2rem 0 0;padding:.9rem 1.1rem;border-radius:12px;background:var(--card,#fff);border:1px solid var(--line,#d5dbe3);border-left:6px solid #F2B705}
 .qcm-band .h3i{width:28px;height:28px;flex:none;stroke:#7E6200}
 .qcm-band p{margin:0}
+.qcm-top{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin:1rem 0 .4rem;padding:.8rem 1rem;border-radius:12px;background:#FFF6D6;border:1px solid #F2B705}
+.qcm-top .h3i{width:30px;height:30px;flex:none;stroke:#7E6200}
+.qcm-top p{margin:0;flex:1 1 16rem;font-size:.95rem}
+.qcm-go{flex:none;display:inline-block;background:#7E6200;color:#fff!important;text-decoration:none;font-weight:700;border-radius:99px;padding:.5rem 1.1rem;font-size:.95rem}
+.qcm-go:hover,.qcm-go:focus-visible{background:#5c4800}
+.qcm-home{margin:2rem 0 0;padding:1.1rem 1.2rem}
 /* listes à cocher */
 ul.cl{list-style:none;padding:0;margin:.6rem 0;display:grid;gap:.4rem;max-width:720px}
 ul.cl li{display:flex;align-items:center;gap:.7rem;background:var(--card,#fff);border:1px solid var(--line,#d5dbe3);border-radius:10px;padding:.35rem .8rem;min-height:48px}
@@ -665,7 +671,7 @@ ol.aff-pas b{display:block;font-size:1.4rem}
 .aff-pied{text-align:right;color:#5A6676;margin:1.2rem 0 0;font-size:.9rem}
 .affiche .sv .sv-k{stroke:#1B2430}.affiche .sv .sv-t{fill:#1B2430}.affiche .sv .sv-w{fill:#fff}.affiche .sv .sv-kf{fill:#1B2430}.affiche .sv text.sv-m{fill:#5A6676}.affiche .sv .sv-f{fill:#C9D1DB}
 @media print{
-  .no-print,.qcm-band{display:none!important}
+  .no-print,.qcm-band,.qcm-top{display:none!important}
   #affiches section{break-before:page}#affiches section.first{break-before:auto}
   .affiche{border-width:4px;max-width:none;min-height:21cm;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #affiches section>.kicker,#affiches section>h2{display:none}

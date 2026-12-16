@@ -34,7 +34,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://secu.montirsportif.com/img/partage/reason.jpg">
 <link rel="preload" href="https://pistol.montirsportif.com/fonts/luciole-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261215plan">
+<link rel="stylesheet" href="css/site.css?v=20261216qcm">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MonTirSportif – Sécurité", "item": "https://secu.montirsportif.com/"}, {"@type": "ListItem", "position": 2, "name": "James Reason", "item": "https://secu.montirsportif.com/james-reason.html"}, {"@type": "ListItem", "position": 3, "name": "Fiche de presque-accident", "item": "https://secu.montirsportif.com/fiche-presque-accident.html"}]}</script>
 <link rel="stylesheet" href="https://pistol.montirsportif.com/css/mts-commun.css">
 </head>
@@ -45,13 +45,13 @@
 <main class="view on" id="fiche-presque-accident" style="--acc:#7E6200">
 <div class="theme-head"><img class="th-illus" src="img/picto-secu.webp" alt="" width="256" height="256"><a class="back" href="james-reason.html">← Retour</a><button type="button" class="print-btn" onclick="window.print()" title="Imprimer cette page ou l’enregistrer en PDF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimer</button><div class="kicker">James Reason · Au club</div><h1>La fiche de presque-accident</h1>
 <p class="maj"><time datetime="2026-12-15">Mis à jour le 15 décembre 2026</time></p>
-<p class="lead">Un presque-accident est une chance : il montre un trou avant que quelqu’un soit blessé. Cette fiche aide à le décrire et à le boucher, sans chercher de coupable.</p>
+<p class="lead">Un presque-accident est une chance : il montre un trou avant que quelqu’un soit blessé. Cette fiche aide à le décrire et à le boucher, sans chercher de coupable.</p><aside class="qcm-top"><svg class="h3i" aria-hidden="true"><use href="img/icones.svg#i-check"/></svg><p><b>Connaissez-vous vraiment les règles&nbsp;?</b> Vérifiez-le avec le QCM de sécurité de la FFTir&nbsp;: 20 questions, votre score tout de suite.</p><a class="qcm-go" href="https://qcm.montirsportif.com/qcm-fftir.html">Je me teste<span aria-hidden="true"> ↗</span><span class="sr"> (autre site MonTirSportif)</span></a></aside>
 </div>
 <section id="fiche" class="first"><div class="kicker">À remplir</div><h2>La fiche</h2>
 <div class="enc-bas" role="note"><p class="enc-t">Bon à savoir</p><p>Rien n’est envoyé : la fiche reste sur votre téléphone ou votre ordinateur jusqu’à ce que vous l’effaciez. Imprimez-la pour le registre du club.</p></div><form class="fiche" id="fiche-pa" onsubmit="return false"><p><label for="fi-date">Date</label><input type="date" id="fi-date"></p><p><label for="fi-lieu">Lieu, poste, discipline</label><input type="text" id="fi-lieu"></p><p><label for="fi-quoi">Ce qui s’est passé</label><textarea id="fi-quoi" rows="4"></textarea></p><fieldset><legend>Les tranches qui avaient un trou</legend><p class="fi-c"><input type="checkbox" id="fi-t1"><label for="fi-t1">Le règlement du club</label></p><p class="fi-c"><input type="checkbox" id="fi-t2"><label for="fi-t2">La formation du tireur</label></p><p class="fi-c"><input type="checkbox" id="fi-t3"><label for="fi-t3">L’encadrant</label></p><p class="fi-c"><input type="checkbox" id="fi-t4"><label for="fi-t4">Le matériel et le stand</label></p><p class="fi-c"><input type="checkbox" id="fi-t5"><label for="fi-t5">L’organisation de la séance</label></p></fieldset><p><label for="fi-arret">Ce qui a arrêté le danger</label><textarea id="fi-arret" rows="3"></textarea></p><p><label for="fi-change">Ce que le club change</label><textarea id="fi-change" rows="3"></textarea></p><p><label for="fi-qui">Qui s’en occupe, et pour quand</label><input type="text" id="fi-qui"></p><p class="no-print fi-btns"><button type="button" class="dop-btn" id="fi-print">Imprimer la fiche</button> <button type="button" class="dop-btn btn2" id="fi-raz">Effacer la fiche</button></p></form><script>(function(){var K="mts-secu-fiche",f=document.getElementById("fiche-pa"),d={};try{d=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){}f.querySelectorAll("input,textarea").forEach(function(e){if(e.type==="checkbox")e.checked=!!d[e.id];else if(d[e.id])e.value=d[e.id];e.addEventListener("input",s);e.addEventListener("change",s)});function s(){f.querySelectorAll("input,textarea").forEach(function(e){d[e.id]=e.type==="checkbox"?e.checked:e.value});try{localStorage.setItem(K,JSON.stringify(d))}catch(x){}}document.getElementById("fi-print").addEventListener("click",function(){window.print()});document.getElementById("fi-raz").addEventListener("click",function(){f.reset();d={};try{localStorage.removeItem(K)}catch(x){}})})();</script></section>
 <section id="esprit"><div class="kicker">L’esprit de la fiche</div><h2>Sans chercher de coupable</h2>
 <ul class="check"><li>Pas de nom : on décrit une situation, pas une personne.</li><li>On cherche les trous dans les tranches, comme dans le modèle de James Reason.</li><li>On remercie celui qui raconte : sans lui, le trou serait resté caché.</li></ul><p>Pour comprendre la méthode : <a href="james-reason-erreurs.html">les erreurs et la culture juste</a>.</p></section>
-<aside class="qcm-band"><svg class="h3i" aria-hidden="true"><use href="img/icones.svg#i-check"/></svg><p><b>Testez-vous.</b> <a href="https://qcm.montirsportif.com/qcm-fftir.html">Le QCM de sécurité de la FFTir<span aria-hidden="true"> ↗</span><span class="sr"> (autre site MonTirSportif)</span></a>, avec votre score.</p></aside>
+<aside class="qcm-band"><svg class="h3i" aria-hidden="true"><use href="img/icones.svg#i-check"/></svg><p><b>Testez-vous.</b> Vous avez lu la page&nbsp;? Passez le <a href="https://qcm.montirsportif.com/qcm-fftir.html">QCM de sécurité de la FFTir<span aria-hidden="true"> ↗</span><span class="sr"> (autre site MonTirSportif)</span></a>&nbsp;: 20 questions, il faut au moins 13 bonnes réponses sur les 15 de sécurité.</p></aside>
 <p class="haut-page"><a href="#top">↑ Haut de page</a></p>
 <p class="print-src">MonTirSportif – https://secu.montirsportif.com/fiche-presque-accident.html</p></main>
 <footer> <img class="footlogo" src="img/logo.webp" alt="MonTirSportif" width="700" height="449"> <p><b>MonTirSportif</b> — La passion du tir et du partage. Nous écrire : <a href="mailto:contact@MonTirSportif.fr">contact@MonTirSportif.fr</a></p>
@@ -60,9 +60,9 @@
 <script src="https://pistol.montirsportif.com/js/footer-commun.js" defer></script>
 </footer>
 
-<script src="js/share.js?v=20261215plan"></script>
-<script src="js/nav.js?v=20261215plan" defer></script>
-<script src="js/search.js?v=20261215plan" data-base=""></script>
-<script src="js/listen.js?v=20261215plan"></script>
+<script src="js/share.js?v=20261216qcm"></script>
+<script src="js/nav.js?v=20261216qcm" defer></script>
+<script src="js/search.js?v=20261216qcm" data-base=""></script>
+<script src="js/listen.js?v=20261216qcm"></script>
 </body>
 </html>
