@@ -297,6 +297,12 @@ window.__t=window.__t||function(s){var d=window.MTS_I18N;return d&&d[s]!=null?d[
     ['thot', 'Thot', __t('Le dieu égyptien de l’écriture'), 'picto-thot.png'],
     ['actu', 'Actu', __t('L’actualité du tir sportif'), 'picto-actu.png']
   ];
+  /* Hors français : les sites traduits (dossiers en/, de/, es/, it/, pt/) d'abord, puis, sous un intertitre, ceux en français seulement.
+     Un site nouvellement traduit s'ajoute dans TRADUIT. */
+  var TRADUIT = /^(guide|pistol|prep|rifle|sq|iau|secu)$/;
+  var SEP = ({ en: 'In French only', de: 'Nur auf Französisch', es: 'Solo en francés', it: 'Solo in francese', pt: 'Só em francês' })[GL] || '';
+  if (SEP) S = S.filter(function (s) { return TRADUIT.test(s[0]); }).concat(S.filter(function (s) { return !TRADUIT.test(s[0]); }));
+  function urlSite(id) { return 'https://' + id + '.montirsportif.com/' + (SEP && TRADUIT.test(id) ? GL + '/' : ''); }
   S.forEach(function (x) { x[1] = __t(x[1]); x[2] = __t(x[2]); });
   if (!document.getElementById('mts-sitesw-css')) {
     var st = document.createElement('style'); st.id = 'mts-sitesw-css';
@@ -313,6 +319,7 @@ window.__t=window.__t||function(s){var d=window.MTS_I18N;return d&&d[s]!=null?d[
       '.site-dd li span.cur{background:var(--bg2,#f4f6f8);font-weight:700}' +
       '.site-dd li small{display:block;color:var(--mut,#5a6676);font-size:.8em;font-weight:400}' +
       '.site-dd li .sw-ico{width:26px;height:26px;background:#fff;border:1px solid var(--line,#d5dbe3)}' +
+      '.site-dd li.sep{margin-top:.4rem;padding:.55rem .6rem .25rem;border-top:1px solid var(--line,#d5dbe3);color:var(--txt,#1b2430)!important;opacity:1;font-size:.85em;font-weight:700}' +
       '.site-dd li .ok{margin-left:auto;color:var(--acc,#e0601f)}' +
       '@media print{.site-dd ul{display:none!important}}';
     document.head.appendChild(st);
@@ -332,10 +339,13 @@ window.__t=window.__t||function(s){var d=window.MTS_I18N;return d&&d[s]!=null?d[
     var id = __t('site-dd-list');
     var h = '<button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="' + id + __t('" title="Changer de site MonTirSportif">') +
       '<img class="sw-ico" src="' + base + 'img/' + c[3] + '" alt="">' + __t('Site ') + c[1] + '<span class="caret" aria-hidden="true">▾</span></button><ul id="' + id + __t('" hidden aria-label="Les sites MonTirSportif">');
+    var sep = false;
     S.forEach(function (s) {
-      var inner = '<img class="sw-ico" src="' + base + 'img/' + s[3] + '" alt=""><span>' + s[1] + '<small>' + s[2] + '</small></span>';
+      if (SEP && !sep && !TRADUIT.test(s[0])) { sep = true; h += '<li class="sep">' + SEP + '</li>'; }
+      var desc = SEP ? s[2].replace(/\s*\([^)]*\)\s*$/, '') : s[2];
+      var inner = '<img class="sw-ico" src="' + base + 'img/' + s[3] + '" alt=""><span>' + s[1] + '<small>' + desc + '</small></span>';
       h += s[0] === cur ? '<li><span class="cur" aria-current="true">' + inner + '<span class="ok" aria-hidden="true">✓</span></span></li>'
-                        : '<li><a href="' + (s[0] === 'guide' ? 'https://guide.montirsportif.com/' + (GL === 'fr' ? '' : GL + '/') : 'https://' + s[0] + '.montirsportif.com/' + (GL !== 'fr' && /^(pistol|prep|rifle|sq|iau|secu)$/.test(s[0]) ? GL + '/' : '')) + '">' + inner + '</a></li>';
+                        : '<li><a href="' + urlSite(s[0]) + '">' + inner + '</a></li>';
     });
     dd.innerHTML = h + '</ul>';
     sw.dataset.dd = '1'; sw.parentNode.replaceChild(dd, sw);
