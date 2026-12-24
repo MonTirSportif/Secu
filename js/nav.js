@@ -293,7 +293,7 @@ window.__t=window.__t||function(s){var d=window.MTS_I18N;return d&&d[s]!=null?d[
     ['juge', 'Juge', 'Le juge-arbitre', 'picto-juge.png'],
     ['qcm', 'QCM', __t('Les QCM du tir sportif'), 'picto-qcm.png'],
     ['secu', __t('Sécurité'), __t('Les règles de sécurité'), 'picto-secu.png'],
-    ['club', 'Club', __t('La vie du club'), 'picto-club.png'], ['iau', __t('Arbalète'), __t('L’arbalète IAU : match et field'), 'picto-arbalete.png'], ['prov', 'Prov', 'Les matchs en Provence', 'picto-prov.png'],
+    ['club', 'Club', __t('La vie du club'), 'picto-club.png'], ['iau', __t('Arbalète'), __t('L’arbalète IAU : match et field'), 'picto-arbalete.png'], ['mlaic', ({ en: 'Muzzle-loading', de: 'Vorderlader', es: 'Avancarga', it: 'Avancarica', pt: 'Antecarga' })[GL] || 'Armes anciennes', ({ en: 'Shooting with historic firearms', de: 'Schießen mit historischen Waffen', es: 'Tiro con armas antiguas', it: 'Tiro con armi antiche', pt: 'Tiro com armas antigas' })[GL] || 'Le tir aux armes anciennes (MLAIC)', 'picto-mlaic.png'], ['prov', 'Prov', 'Les matchs en Provence', 'picto-prov.png'],
     ['thot', 'Thot', __t('Le dieu égyptien de l’écriture'), 'picto-thot.png'],
     ['actu', 'Actu', __t('L’actualité du tir sportif'), 'picto-actu.png']
   ];
