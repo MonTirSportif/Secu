@@ -1,6 +1,6 @@
 /* MonTirSportif – site Sécurité : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-secu-2026-12-24-mlaic6';
+var VERSION = 'mts-secu-2026-12-24-mlaic6-sans-activite';
 var PRECACHE = [
   "./",
   "index.html",

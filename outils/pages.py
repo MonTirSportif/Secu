@@ -717,7 +717,7 @@ def txt(h):
 
 
 idx = []
-for p in PAGES + [dict(f='a-propos.html', h1='À propos du site Sécurité', desc='Qui fait le site Sécurité, la famille MonTirSportif, le contact et l’activité des sites.', sections=[])]:
+for p in PAGES + [dict(f='a-propos.html', h1='À propos du site Sécurité', desc='Qui fait le site Sécurité, la famille MonTirSportif et le contact.', sections=[])]:
     idx.append({'u': p['f'], 't': p['h1'], 'p': 'Page', 'x': p['desc']})
     for i, k, t, body in p['sections']:
         idx.append({'u': p['f'] + '#' + i, 't': t, 'p': p['h1'], 'x': txt(body)[:220]})
