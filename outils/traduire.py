@@ -178,6 +178,12 @@ def autre_site(m, lg):
     return m.group(0)
 
 
+def hors_index(s):
+    """Traductions hors de Google (décision du 26 décembre 2026) : elles restent en ligne, mais portent « noindex » et n'entrent pas dans sitemap.xml."""
+    if re.search(r'<meta[^>]*name="robots"', s): return s
+    return re.sub(r'(<meta charset="?[^>]*>)', r'\1<meta name="robots" content="noindex, follow">', s, count=1, flags=re.I)
+
+
 def traduire_page(f, lg, D, manque):
     src = open(f, encoding='utf-8').read()
     segs = segments(src)
@@ -220,6 +226,7 @@ def traduire_page(f, lg, D, manque):
     if first: s = s[:first.start()] + f'<script src="../js/i18n-{lg}.js?v={VJ}"></script>\n' + s[first.start():]
     s = re.sub(r'<script src="\.\./js/search\.js(\?[^"]*)?" data-base="[^"]*">',
                lambda m: f'<script src="../js/search.js{m.group(1) or ""}" data-base="../" data-index="js/search-index-{lg}.js">', s)
+    s = hors_index(s)
     os.makedirs(lg, exist_ok=True)
     open(os.path.join(lg, f), 'w', encoding='utf-8').write(s)
     return s
@@ -250,9 +257,7 @@ def sitemap():
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     for f in PAGES:
         if f in ('404.html', 'offline.html'): continue
-        alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{g}" href="{url_page(f, g)}"/>' for g in ['fr'] + LANGS)
-        for g in ['fr'] + LANGS:
-            sm += f'  <url><loc>{url_page(f, g)}</loc><lastmod>{maj}</lastmod>{alt}</url>\n'
+        sm += f'  <url><loc>{url_page(f, "fr")}</loc><lastmod>{maj}</lastmod></url>\n'   # traductions : hors_index()
     open('sitemap.xml', 'w', encoding='utf-8').write(sm + '</urlset>\n')
 
 
